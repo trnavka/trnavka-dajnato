@@ -2,7 +2,8 @@
 <article @php(post_class('bg-white'))>
     <div class="detail-page">
         <div class="container-fluid">
-            <a class="back-btn" href="{{ home_url('/') }}"><span>&larr;</span>späť na úvod</a>
+            {{-- The public homepage is trnavka.sk, not this site's home_url() (new.trnavka.sk) --}}
+            <a class="back-btn" href="https://trnavka.sk/"><span>&larr;</span>späť na úvod</a>
 
             <h1>{!! $title !!}</h1>
 
