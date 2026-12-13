@@ -67,3 +67,43 @@ collect(['setup', 'filters'])
             );
         }
     });
+
+/*
+|--------------------------------------------------------------------------
+| Disable Comments
+|--------------------------------------------------------------------------
+|
+| The site takes no comments or pings: they are closed everywhere (also for
+| wp-comments-post.php), existing ones are hidden and comments disappear
+| from the administration.
+|
+*/
+
+add_filter('comments_open', '__return_false', 20);
+add_filter('pings_open', '__return_false', 20);
+add_filter('comments_array', '__return_empty_array', 20);
+
+// Late priority, so post types registered on 'init' are covered too.
+add_action('init', function (): void {
+    foreach (get_post_types() as $postType) {
+        remove_post_type_support($postType, 'comments');
+        remove_post_type_support($postType, 'trackbacks');
+    }
+}, 100);
+
+add_action('admin_menu', function (): void {
+    remove_menu_page('edit-comments.php');
+});
+
+add_action('admin_init', function (): void {
+    global $pagenow;
+
+    if ('edit-comments.php' === $pagenow) {
+        wp_safe_redirect(admin_url());
+        exit;
+    }
+});
+
+add_action('admin_bar_menu', function (WP_Admin_Bar $adminBar): void {
+    $adminBar->remove_node('comments');
+}, 100);

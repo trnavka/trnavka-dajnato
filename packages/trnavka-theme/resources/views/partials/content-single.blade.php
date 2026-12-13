@@ -1,19 +1,16 @@
-<article @php(post_class())>
-  <header>
-    <h1 class="entry-title">
-      {!! $title !!}
-    </h1>
+{{-- Same frame as the Daj na to campaign detail (partials.content-single-campaign) --}}
+<article @php(post_class('bg-white'))>
+    <div class="detail-page">
+        <div class="container-fluid">
+            <a class="back-btn" href="{{ home_url('/') }}"><span>&larr;</span>späť na úvod</a>
 
-    @include('partials.entry-meta')
-  </header>
+            <h1>{!! $title !!}</h1>
 
-  <div class="entry-content">
-    @php(the_content())
-  </div>
+            @include('partials.entry-meta')
 
-  <footer>
-    {!! wp_link_pages(['echo' => 0, 'before' => '<nav class="page-nav"><p>' . __('Pages:', 'sage'), 'after' => '</p></nav>']) !!}
-  </footer>
+            @php(the_content())
 
-  @php(comments_template())
+            {!! wp_link_pages(['echo' => 0, 'before' => '<nav class="page-nav"><p>Strany: ', 'after' => '</p></nav>']) !!}
+        </div>
+    </div>
 </article>
