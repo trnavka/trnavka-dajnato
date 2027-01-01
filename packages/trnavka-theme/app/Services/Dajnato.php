@@ -74,7 +74,7 @@ class Dajnato
         // fallback - campaign "Dielo na Trnavke"
         return (new Campaign())
             ->setDarujmeId('de161f1d-6f09-4d51-b1ae-d0f2207b9215')
-            ->setRecurringOptions([99, 29, 9]);
+            ->setRecurringOptions([99, 29, 10]);
     }
 
     public function formUrl(?int $campaignId, bool $modal = false): string
