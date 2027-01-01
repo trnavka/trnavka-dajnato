@@ -5,7 +5,7 @@
 	$dajnato_cta_button_url = $dajnato_cta_button_url ?? '';
     $dajnato_cta_values = $dajnato_cta_values ?? [
             [
-                'value' => 9,
+                'value' => 10,
                 'selected' => false,
             ],
             [
